@@ -68,7 +68,7 @@ export default function Discover() {
 
   if (loading) {
     return (
-      <div className="main-feed">
+      <div className="main-feed" role="status" aria-label="Loading community">
         <div className="page-header">
           <div className="page-header-inner">
             <div>

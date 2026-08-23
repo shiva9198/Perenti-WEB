@@ -1,16 +1,47 @@
-# React + Vite
+# Perenti Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Responsive community and event-management frontend for discovering members, publishing meetups, managing registrations, and handling member profiles.
 
-Currently, two official plugins are available:
+Live site: [perenti.vercel.app](https://perenti.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Public feature overview
 
-## React Compiler
+- Member authentication and onboarding through Appwrite
+- Member directory, discovery, profiles, and search
+- Meetup publishing, registration, QR flows, and administration
+- Responsive navigation and mobile layouts
+- Cached REST API access with explicit invalidation after mutations
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+- React 19 and React Router
+- Vite
+- Appwrite authentication
+- Axios REST client
+- Vitest and Testing Library
+- ESLint
+- Vercel deployment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local development
+
+```bash
+npm ci
+cp .env.example .env
+npm run dev
+```
+
+`VITE_API_BASE_URL` should point to the backend origin without the trailing `/api` segment. The public backend is used when the variable is omitted.
+
+## Verification
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+The repository currently treats lint warnings as non-blocking. New changes should avoid adding warnings and should include focused tests for behavior they modify.
+
+## Repository scope
+
+This repository contains the web frontend. Backend implementation and operational configuration are outside this repository, so local feature testing may require access to a compatible API.
